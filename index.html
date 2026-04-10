@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grupo Ubique E-Learning v1.0.1</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+      :root {
+        --bg: #f7f9fc;
+        --panel: #ffffff;
+        --line: #dbe3ee;
+        --line-soft: #e9eef5;
+        --text: #0f2343;
+        --muted: #607393;
+        --muted-2: #94a3b8;
+        --accent: #c39367;
+        --accent-dark: #b17e52;
+        --accent-soft: rgba(195, 147, 103, 0.1);
+        --pink: #fef1f8;
+        --blue: #eaf1ff;
+        --green: #f0fdf4;
+        --shadow: 0 18px 38px rgba(15, 23, 42, 0.08);
+        --shadow-soft: 0 10px 24px rgba(15, 23, 42, 0.06);
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      body { overflow: hidden; }
+      a, button, input, textarea, select { font: inherit; }
+      a { color: inherit; text-decoration: none; }
+      button { border: 0; background: none; cursor: pointer; }
+
+      .material-icons-round {
+        font-family: "Material Icons Round" !important;
+        font-style: normal;
+        font-weight: normal;
+        display: inline-block;
+        line-height: 1;
+        text-transform: none;
+        letter-spacing: normal;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        -webkit-font-smoothing: antialiased;
+        font-feature-settings: "liga";
+      }
+
+      .dashboard {
+        display: grid;
+        grid-template-columns: 214px 1fr;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        border-right: 1px solid var(--line);
+        background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .brand {
+        height: 92px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 18px;
+        border-bottom: 1px solid var(--line-soft);
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #d5a06d 0%, #bd8450 100%);
+        color: white;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 16px rgba(200, 148, 95, 0.35);
+        font-size: 15px;
+      }
+
+      .brand-text { font-size: 17px; font-weight: 800; letter-spacing: -0.03em; color: #171717; }
+      .nav { padding: 18px 0; display: flex; flex-direction: column; gap: 4px; }
+
+      .nav-link {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        height: 38px;
+        margin-right: 10px;
+        padding: 0 18px;
+        color: var(--muted);
+        border-radius: 0 14px 14px 0;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .nav-link i { width: 16px; text-align: center; font-size: 15px; }
+
+      .nav-link.active {
+        background: linear-gradient(90deg, #fff8f0 0%, #ffffff 100%);
+        color: var(--accent);
+        border: 1px solid #e8c7a5;
+        border-left: 0;
+        box-shadow: 0 8px 20px rgba(201, 148, 96, 0.12);
+      }
+
+      .nav-link.active::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: -1px;
+        bottom: -1px;
+        width: 4px;
+        border-radius: 0 6px 6px 0;
+        background: var(--accent);
+      }
+
+      .sidebar-spacer { flex: 1; }
+      .signout {
+        height: 62px;
+        padding: 0 18px;
+        border-top: 1px solid var(--line);
+        color: #ff4b4b;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .main {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+      }
+
+      .topbar {
+        height: 61px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 32px;
+        padding: 0 28px 0 24px;
+        background: rgba(255, 255, 255, 0.92);
+      }
+
+      .top-links { display: flex; align-items: center; gap: 34px; color: #1f2937; font-size: 14px; font-weight: 500; }
+      .top-links .bell { font-size: 14px; color: #24324a; }
+
+      .user-pill {
+        height: 48px;
+        min-width: 324px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px 0 18px;
+        box-shadow: var(--shadow-soft);
+        background: #fff;
+      }
+
+      .user-meta { display: flex; flex-direction: column; gap: 2px; }
+      .user-name { font-size: 14px; font-weight: 700; color: #1f2937; letter-spacing: -0.02em; }
+      .coins { font-size: 12px; color: #ff2424; display: flex; align-items: center; gap: 6px; }
+      .coins .warn { color: #f3a833; font-size: 11px; }
+      .avatar { width: 34px; height: 34px; border-radius: 50%; background: #c8945f; color: white; display: inline-flex; align-items: center; justify-content: center; border: 3px solid #fff; box-shadow: 0 0 0 1px #d7dee8; font-weight: 700; }
+
+      .screen-stack { position: relative; flex: 1; overflow: hidden; background: linear-gradient(180deg, #fdfefe 0%, #f7f9fc 100%); }
+      .screen {
+        position: absolute;
+        inset: 0;
+        overflow-y: auto;
+        padding: 28px 40px 40px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateX(18px);
+        transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+      }
+      .screen.active { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
+      .screen-shell { max-width: 1400px; margin: 0 auto; display: grid; gap: 24px; }
+      .page-title { margin: 0; font-size: 32px; line-height: 1.08; font-weight: 800; color: #111827; letter-spacing: -0.05em; }
+      .page-subtitle { margin: 10px 0 0; color: #667085; font-size: 15px; }
+      .page-header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+      .soft-card, .learning-card, .mini-card, .question-card, .flashcard-card, .profile-card, .access-card, .artifact-card, .filter-card { border: 1px solid #e7edf5; background: rgba(255, 255, 255, 0.86); box-shadow: var(--shadow-soft); border-radius: 22px; }
+      .chip-row, .learning-filters, .artifact-type-row, .tags, .mini-meta { display: flex; flex-wrap: wrap; gap: 10px; }
+      .chip {
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        border: 1px solid #e7edf5;
+        background: rgba(255,255,255,0.82);
+        box-shadow: var(--shadow-soft);
+      }
+      .chip.success { background: #f0fdf4; border-color: #d3f0dc; color: #15803d; }
+      .chip.accent { background: var(--accent-soft); border-color: rgba(195,147,103,0.2); color: var(--accent); }
+      .chip.gray { background: #f3f4f6; border-color: #e5e7eb; color: #4b5563; }
+      .search-box { position: relative; flex: 1; }
+      .search-box input { width: 100%; height: 52px; border-radius: 18px; border: 1px solid #e7edf5; background: rgba(255,255,255,0.82); box-shadow: var(--shadow-soft); color: #111827; padding: 0 18px 0 50px; outline: none; }
+      .search-box input::placeholder { color: #98a5b4; }
+      .search-box .material-icons-round { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #9aa4b2; font-size: 22px; }
+      .action-button { min-height: 48px; padding: 0 20px; border-radius: 18px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; box-shadow: 0 14px 24px rgba(195,147,103,0.22); }
+      .secondary-button { min-height: 44px; padding: 0 16px; border-radius: 14px; border: 1px solid #dbe4ef; background: #fff; color: #475467; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+      .summary-grid, .question-grid, .flashcard-grid, .learning-grid, .courses-grid, .topics-grid, .access-grid, .filter-grid { display: grid; gap: 20px; }
+      .summary-grid, .question-grid, .flashcard-grid, .learning-grid, .courses-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .topics-grid, .access-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .mini-body, .question-body, .flashcard-body, .profile-card, .access-card, .learning-body, .filter-card { padding: 24px; }
+      .mini-icon { width: 54px; height: 54px; border-radius: 16px; background: rgba(195,147,103,0.1); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 18px; }
+      .mini-card h3, .question-card h3, .flashcard-card h3, .learning-body h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; font-weight: 800; }
+      .mini-card p, .question-card p, .flashcard-card p, .learning-body p { margin: 0; font-size: 14px; line-height: 1.55; color: #667085; }
+      .tag { height: 22px; padding: 0 9px; border-radius: 6px; background: #fff7ed; color: var(--accent); display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; }
+      .home-intro h1 { margin: 0; font-size: 21px; line-height: 1.15; font-weight: 800; color: #0d2343; letter-spacing: -0.04em; }
+      .home-intro p { margin: 8px 0 0; font-size: 14px; color: #46648f; }
+      .hero-grid { display: grid; grid-template-columns: 430px minmax(0, 1fr); gap: 20px; }
+      .tutor-card { position: relative; min-height: 326px; overflow: hidden; padding: 35px 34px; border-radius: 32px; background: #c7925e; color: white; box-shadow: 0 18px 30px rgba(179,127,72,0.18); }
+      .tutor-card::before { content: ""; position: absolute; width: 126px; height: 126px; right: 10px; bottom: 37px; border-radius: 50%; background: rgba(235,198,158,0.18); }
+      .tutor-card::after { content: ""; position: absolute; right: 36px; bottom: 18px; width: 68px; height: 16px; border-radius: 16px; background: rgba(235,198,158,0.18); }
+      .tutor-icon { width: 71px; height: 71px; border-radius: 16px; background: rgba(241,215,186,0.28); display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 28px; }
+      .tutor-card h2 { margin: 0; font-size: 25px; line-height: 1.12; font-weight: 800; letter-spacing: -0.04em; }
+      .tutor-card p { margin: 18px 0 0; max-width: 332px; font-size: 15px; line-height: 1.6; }
+      .cta { position: absolute; left: 34px; right: 34px; bottom: 35px; height: 44px; border-radius: 14px; background: white; color: var(--accent); display: flex; align-items: center; gap: 12px; padding: 0 22px; font-size: 14px; font-weight: 600; }
+      .feature-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .feature-card { min-height: 189px; padding: 29px 28px; text-align: left; }
+      .feature-card.large { min-height: 116px; grid-column: 1 / -1; display: flex; align-items: center; gap: 28px; }
+      .feature-icon { width: 48px; height: 48px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 21px; margin-bottom: 26px; }
+      .feature-icon.blue { background: var(--blue); color: #2a6cf2; }
+      .feature-icon.pink { background: var(--pink); color: #a225ff; }
+      .feature-icon.magenta { background: var(--pink); color: #f0168c; margin-bottom: 0; }
+      .feature-card h3, .feature-copy h3 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.2; }
+      .feature-card p, .feature-copy p { margin: 14px 0 0; font-size: 14px; line-height: 1.55; color: #516d95; }
+      .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+      .section-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+      .section-head a { font-size: 14px; color: var(--accent); font-weight: 500; }
+      .topic-card { height: 128px; padding: 20px; display: grid; grid-template-columns: 86px 1fr 28px; align-items: center; gap: 20px; text-align: left; }
+      .topic-thumb { width: 86px; height: 82px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+      .topic-thumb.math { background: #ffd3d5; color: #ff1616; }
+      .topic-thumb.physics { background: #1d2740; color: #ffffff; }
+      .topic-body h3 { margin: 0 0 12px; font-size: 17px; font-weight: 800; }
+      .chevron { color: #d3dbe7; font-size: 21px; justify-self: end; }
+      .course-card { position: relative; min-height: 258px; overflow: hidden; border-radius: 20px; background: radial-gradient(circle at 50% 18%, rgba(241,228,210,0.92) 0%, rgba(245,240,234,0.8) 23%, rgba(232,233,237,0.72) 48%, rgba(207,213,224,0.8) 100%); }
+      .course-badge { position: absolute; top: 14px; left: 14px; z-index: 1; height: 26px; padding: 0 12px; border-radius: 999px; background: #c8945f; color: white; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; }
+      .course-icon { position: absolute; left: 50%; top: 56%; z-index: 1; width: 52px; height: 58px; margin-left: -26px; margin-top: -28px; border-radius: 15px; background: rgba(255,255,255,0.88); box-shadow: 0 12px 20px rgba(129,138,156,0.14); display: flex; align-items: center; justify-content: center; color: #c8945f; font-size: 22px; }
+      .learning-controls { display: flex; flex-wrap: wrap; gap: 16px; }
+      .learning-filter, .type-filter { min-height: 46px; padding: 0 18px; border-radius: 14px; border: 1px solid #dbe4ef; background: #fff; color: #475467; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; box-shadow: var(--shadow-soft); }
+      .learning-filter.active, .type-filter.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .learning-card { overflow: hidden; }
+      .learning-cover { position: relative; height: 192px; background: linear-gradient(135deg, rgba(195,147,103,0.3) 0%, rgba(195,147,103,0.1) 52%, #f1f5f9 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+      .learning-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 38%, rgba(0,0,0,0.48) 100%); }
+      .learning-cover-icon { position: relative; z-index: 1; width: 86px; height: 86px; border-radius: 24px; background: rgba(255,255,255,0.9); box-shadow: 0 18px 30px rgba(15,23,42,0.12); display: flex; align-items: center; justify-content: center; }
+      .learning-cover-icon .material-icons-round { font-size: 60px; color: var(--accent); }
+      .learning-badge-row { position: absolute; inset: 16px 16px auto 16px; z-index: 2; display: flex; justify-content: space-between; }
+      .learning-badge { min-height: 25px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; box-shadow: var(--shadow-soft); }
+      .learning-badge.status { background: rgba(156,163,175,0.9); color: #fff; }
+      .learning-badge.kind { background: rgba(255,255,255,0.9); color: #111827; }
+      .learning-meta { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+      .learning-meta-item { display: flex; align-items: center; gap: 8px; color: #667085; font-size: 14px; }
+      .learning-progress { margin-top: 18px; }
+      .learning-progress-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
+      .learning-progress-head strong { color: #111827; }
+      .learning-progress-head span { color: var(--accent); font-weight: 800; font-size: 16px; }
+      .learning-progress-bar { height: 10px; border-radius: 999px; background: rgba(229,231,235,0.7); overflow: hidden; }
+      .learning-progress-bar div { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #c39367 0%, #b8845a 100%); }
+      .learning-action { margin-top: 20px; width: 100%; height: 48px; border-radius: 14px; background: rgba(195,147,103,0.1); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 700; }
+      .filter-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+      .filter-title { display: flex; align-items: center; gap: 8px; font-weight: 800; }
+      .result-badge { min-height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #dbe4ef; display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; }
+      .filter-pill { min-height: 44px; padding: 0 14px; border-radius: 14px; border: 1px solid #dbe4ef; background: #fff; color: #344054; display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; }
+      .artifact-topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+      .artifact-empty { text-align: center; padding: 72px 20px; }
+      .artifact-empty .material-icons-round { font-size: 64px; color: #cbd5e1; display: block; margin-bottom: 14px; }
+      .empty-text { color: #64748b; font-size: 18px; }
+      .flashcard-card { background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(244,247,252,0.96) 100%); }
+      .flashcard-number { width: 38px; height: 38px; border-radius: 12px; background: rgba(195,147,103,0.12); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 16px; }
+      .profile-grid { display: grid; grid-template-columns: 320px 1fr; gap: 24px; }
+      .profile-avatar { width: 84px; height: 84px; border-radius: 24px; background: linear-gradient(180deg, #d5a06d 0%, #bd8450 100%); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 14px 24px rgba(195,147,103,0.24); }
+      .profile-line { min-height: 54px; border-radius: 16px; background: #f8fafc; border: 1px solid #e7edf5; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+      .profile-line small { display: block; color: #94a3b8; margin-bottom: 4px; }
+      .profile-line strong { color: #111827; }
+      .question-status { min-height: 28px; padding: 0 10px; border-radius: 999px; background: rgba(195,147,103,0.12); color: var(--accent); display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 14px; }
+      .switch-row { min-height: 60px; border: 1px solid #e7edf5; border-radius: 18px; background: #f8fafc; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+      .switch { width: 50px; height: 30px; border-radius: 999px; background: #dbe4ef; position: relative; transition: background 0.2s ease; }
+      .switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(15,23,42,0.18); transition: transform 0.2s ease; }
+      .switch.on { background: var(--accent); }
+      .switch.on::after { transform: translateX(20px); }
+      .toast { position: fixed; right: 24px; bottom: 24px; z-index: 30; min-width: 260px; max-width: 380px; padding: 14px 16px; border-radius: 16px; background: rgba(15,35,67,0.96); color: #fff; box-shadow: 0 20px 40px rgba(15,23,42,0.22); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+      .toast.show { opacity: 1; transform: translateY(0); }
+      .is-hidden { display: none !important; }
+
+      @media (max-width: 1320px) {
+        .hero-grid, .summary-grid, .question-grid, .flashcard-grid, .learning-grid, .courses-grid, .topics-grid, .access-grid, .filter-grid { grid-template-columns: 1fr 1fr; }
+        .profile-grid { grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 1080px) {
+        body { overflow: auto; }
+        .dashboard { grid-template-columns: 1fr; }
+        .sidebar { display: none; }
+        .main { height: auto; min-height: 100vh; }
+        .screen-stack { overflow: visible; }
+        .screen { position: relative; inset: auto; }
+      }
+
+      @media (max-width: 820px) {
+        .screen { padding: 20px; }
+        .topbar { justify-content: space-between; gap: 16px; padding: 0 18px; }
+        .top-links { gap: 16px; font-size: 13px; }
+        .user-pill { min-width: 0; width: auto; }
+        .user-name { max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .hero-grid, .summary-grid, .question-grid, .flashcard-grid, .learning-grid, .courses-grid, .topics-grid, .access-grid, .filter-grid { grid-template-columns: 1fr; }
+        .feature-stack { grid-template-columns: 1fr; }
+        .feature-card.large, .page-header-row, .artifact-topline, .learning-controls { flex-direction: column; align-items: flex-start; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark"><i class="fa-solid fa-book"></i></div>
+          <div class="brand-text">Grupo Ubique</div>
+        </div>
+
+        <nav class="nav">
+          <a class="nav-link active" href="#inicio" data-screen-link="inicio"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
+          <a class="nav-link" href="#meus-cursos" data-screen-link="meus-cursos"><i class="fa-solid fa-graduation-cap"></i><span>Meus Cursos</span></a>
+          <a class="nav-link" href="#meus-artefatos" data-screen-link="meus-artefatos"><i class="fa-solid fa-file-lines"></i><span>Meus Artefatos</span></a>
+          <a class="nav-link" href="#biblioteca-artefatos" data-screen-link="biblioteca-artefatos"><i class="fa-solid fa-book-bookmark"></i><span>Biblioteca de Artefatos</span></a>
+          <a class="nav-link" href="#estudo-tema" data-screen-link="estudo-tema"><i class="fa-solid fa-book-open"></i><span>Estudo por Tema</span></a>
+          <a class="nav-link" href="#flashcards" data-screen-link="flashcards"><i class="fa-solid fa-wallet"></i><span>Flashcards</span></a>
+          <a class="nav-link" href="#perfil" data-screen-link="perfil"><i class="fa-solid fa-user"></i><span>Perfil</span></a>
+          <a class="nav-link" href="#questoes" data-screen-link="questoes"><i class="fa-solid fa-clipboard-list"></i><span>Questoes</span></a>
+          <a class="nav-link" href="#acessibilidade" data-screen-link="acessibilidade"><i class="fa-solid fa-gear"></i><span>Acessibilidade</span></a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <a class="signout" href="#sair" data-toast="Sessao encerrada visualmente."><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Sair</span></a>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="top-links">
+            <a href="#biblioteca-artefatos" data-screen-link="biblioteca-artefatos">Biblioteca</a>
+            <a href="#loja" data-toast="Loja aberta em modo demonstracao.">Loja</a>
+            <a class="bell" href="#notificacoes" data-toast="Voce nao possui novas notificacoes."><i class="fa-solid fa-bell"></i></a>
+          </div>
+
+          <div class="user-pill">
+            <div class="user-meta">
+              <div class="user-name">Vinicius de Almeida Castro Sebastiao</div>
+              <div class="coins"><span>100 Ubicoins</span><i class="fa-solid fa-triangle-exclamation warn"></i></div>
+            </div>
+            <div class="avatar">�</div>
+          </div>
+        </header>
+
+        <div class="screen-stack">
+          <section class="screen active" data-screen="inicio">
+            <div class="screen-shell">
+              <div class="home-intro">
+                <h1>Ola, Vinicius! <span>??</span></h1>
+                <p>Seja bem-vindo(a) aos seus estudos de hoje.</p>
+              </div>
+
+              <div class="hero-grid">
+                <article class="tutor-card">
+                  <div class="tutor-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                  <h2>Tutor de Estudos</h2>
+                  <p>Assistente IA para planejar e otimizar seus estudos de forma personalizada e inteligente.</p>
+                  <button class="cta" type="button" data-open-screen="meus-cursos"><span>Iniciar Conversa</span><i class="fa-solid fa-arrow-right"></i></button>
+                </article>
+
+                <div class="feature-stack">
+                  <button class="soft-card feature-card" type="button" data-open-screen="questoes">
+                    <div class="feature-icon blue"><i class="fa-solid fa-clipboard-check"></i></div>
+                    <h3>Questao Objetiva</h3>
+                    <p>Gere questoes de multipla escolha personalizadas pela nossa IA.</p>
+                  </button>
+
+                  <button class="soft-card feature-card" type="button" data-toast="Questao Discursiva habilitada em modo visual.">
+                    <div class="feature-icon pink"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Questao Discursiva</h3>
+                    <p>Treine sua escrita com questoes dissertativas de alto nivel.</p>
+                  </button>
+
+                  <button class="soft-card feature-card large" type="button" data-open-screen="meus-artefatos">
+                    <div class="feature-icon magenta"><i class="fa-solid fa-book-open-reader"></i></div>
+                    <div class="feature-copy">
+                      <h3>Estudar por Artefato</h3>
+                      <p>Acesse sua biblioteca pessoal de e-books, flashcards e anotacoes inteligentes.</p>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <section>
+                <div class="section-head">
+                  <h2>Recomendacoes de temas</h2>
+                  <a href="#estudo-tema" data-screen-link="estudo-tema">Ver todos</a>
+                </div>
+                <div class="topics-grid">
+                  <button class="soft-card topic-card" type="button" data-open-screen="estudo-tema">
+                    <div class="topic-thumb math"><i class="fa-solid fa-calculator"></i></div>
+                    <div class="topic-body"><h3>Matematica Avancada</h3><div class="tags"><span class="tag">ALGEBRA</span><span class="tag">CALCULO</span></div></div>
+                    <div class="chevron"><i class="fa-solid fa-angle-right"></i></div>
+                  </button>
+                  <button class="soft-card topic-card" type="button" data-open-screen="estudo-tema">
+                    <div class="topic-thumb physics"><i class="fa-solid fa-flask"></i></div>
+                    <div class="topic-body"><h3>Fisica Quantica</h3><div class="tags"><span class="tag">MECANICA</span><span class="tag">PARTICULAS</span></div></div>
+                    <div class="chevron"><i class="fa-solid fa-angle-right"></i></div>
+                  </button>
+                </div>
+              </section>
+
+              <section>
+                <div class="section-head"><h2>Cursos que podem te interessar</h2></div>
+                <div class="courses-grid">
+                  <button class="course-card" type="button" data-open-screen="meus-cursos"><div class="course-badge">DESENVOLVIMENTO</div><div class="course-icon"><i class="fa-solid fa-graduation-cap"></i></div></button>
+                  <button class="course-card" type="button" data-open-screen="meus-cursos"><div class="course-badge">DESENVOLVIMENTO</div><div class="course-icon"><i class="fa-solid fa-graduation-cap"></i></div></button>
+                  <button class="course-card" type="button" data-open-screen="meus-cursos"><div class="course-badge">DESENVOLVIMENTO</div><div class="course-icon"><i class="fa-solid fa-graduation-cap"></i></div></button>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="screen" data-screen="meus-cursos">
+            <div class="screen-shell">
+              <div>
+                <h1 class="page-title">Meu aprendizado</h1>
+                <p class="page-subtitle">Acompanhe seu progresso e continue seus estudos</p>
+              </div>
+
+              <div class="chip-row">
+                <div class="chip"><span class="material-icons-round">menu_book</span><span>2 cursos</span></div>
+                <div class="chip success">0 concluidos</div>
+                <div class="chip accent" id="course-chip-progress">0 em andamento</div>
+                <div class="chip gray" id="course-chip-pending">2 nao iniciados</div>
+              </div>
+
+              <div class="learning-controls">
+                <div class="search-box"><span class="material-icons-round">search</span><input id="course-search" type="text" placeholder="Buscar por curso ou programa..." /></div>
+                <div class="learning-filters">
+                  <button class="learning-filter active" type="button" data-course-filter="todos">Todos</button>
+                  <button class="learning-filter" type="button" data-course-filter="em-andamento">Em andamento</button>
+                  <button class="learning-filter" type="button" data-course-filter="concluidos">Concluidos</button>
+                </div>
+              </div>
+
+              <div class="learning-grid" id="course-grid">
+                <article class="learning-card" data-course-status="nao-iniciado" data-course-name="Curso teste" data-course-description="teste">
+                  <div class="learning-cover">
+                    <div class="learning-badge-row"><span class="learning-badge status">Nao iniciado</span><span class="learning-badge kind">Geral</span></div>
+                    <div class="learning-cover-icon"><span class="material-icons-round">menu_book</span></div>
+                  </div>
+                  <div class="learning-body">
+                    <h3>Curso teste</h3>
+                    <p>teste</p>
+                    <div class="learning-meta">
+                      <div class="learning-meta-item"><span class="material-icons-round">schedule</span><span>-</span></div>
+                      <div class="learning-meta-item"><span class="material-icons-round">menu_book</span><span>1 modulos</span></div>
+                      <div class="learning-meta-item"><span class="material-icons-round">video_library</span><span>1 aulas</span></div>
+                      <div class="learning-meta-item"><span class="material-icons-round">check_circle</span><span>0/1 concluidos</span></div>
+                    </div>
+                    <div class="learning-progress"><div class="learning-progress-head"><strong>Progresso do curso</strong><span>0%</span></div><div class="learning-progress-bar"><div style="width: 0%;"></div></div></div>
+                    <button class="learning-action" type="button" data-course-action="start"><span class="material-icons-round">play_arrow</span><span>Comecar curso</span></button>
+                  </div>
+                </article>
+
+                <article class="learning-card" data-course-status="nao-iniciado" data-course-name="Nome Curso Teste" data-course-description="Descricao Teste">
+                  <div class="learning-cover">
+                    <div class="learning-badge-row"><span class="learning-badge status">Nao iniciado</span><span class="learning-badge kind">Geral</span></div>
+                    <div class="learning-cover-icon"><span class="material-icons-round">menu_book</span></div>
+                  </div>
+                  <div class="learning-body">
+                    <h3>Nome Curso Teste</h3>
+                    <p>Descricao Teste</p>
+                    <div class="learning-meta">
+                      <div class="learning-meta-item"><span class="material-icons-round">schedule</span><span>-</span></div>
+                      <div class="learning-meta-item"><span class="material-icons-round">menu_book</span><span>2 modulos</span></div>
+                      <div class="learning-meta-item"><span class="material-icons-round">video_library</span><span>3 aulas</span></div>
+                      <div class="learning-meta-item"><span class="material-icons-round">check_circle</span><span>0/2 concluidos</span></div>
+                    </div>
+                    <div class="learning-progress"><div class="learning-progress-head"><strong>Progresso do curso</strong><span>0%</span></div><div class="learning-progress-bar"><div style="width: 0%;"></div></div></div>
+                    <button class="learning-action" type="button" data-course-action="start"><span class="material-icons-round">play_arrow</span><span>Comecar curso</span></button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen" data-screen="meus-artefatos">
+            <div class="screen-shell">
+              <div class="page-header-row">
+                <div>
+                  <h1 class="page-title">Meus Artefatos</h1>
+                  <p class="page-subtitle">Gerencie seus artefatos pessoais de estudo</p>
+                </div>
+                <button class="action-button" type="button" data-toast="Criacao de artefato habilitada em modo visual."><i class="fa-solid fa-plus"></i><span>Criar Artefato</span></button>
+              </div>
+
+              <div class="search-box"><span class="material-icons-round">search</span><input id="artifact-search" type="text" placeholder="Buscar artefatos por titulo, conteudo ou descricao..." /></div>
+
+              <div class="filter-card">
+                <div class="filter-head">
+                  <div class="filter-title"><i class="fa-solid fa-filter" style="color: var(--accent);"></i><span>Filtros</span></div>
+                  <span class="result-badge" id="artifact-results">0 resultados</span>
+                </div>
+                <p class="page-subtitle" style="margin-top: 0;">Todos os artefatos</p>
+                <div class="filter-grid" style="margin-top: 18px;">
+                  <button class="filter-pill" type="button" data-toast="Filtro de Programas aberto."><span>Programas</span><i class="fa-solid fa-chevron-down"></i></button>
+                  <button class="filter-pill" type="button" data-toast="Filtro de Materias aberto."><span>Materias</span><i class="fa-solid fa-chevron-down"></i></button>
+                  <button class="filter-pill" type="button" data-toast="Filtro de Temas aberto."><span>Temas</span><i class="fa-solid fa-chevron-down"></i></button>
+                  <button class="filter-pill" type="button" data-toast="Filtro de Tags aberto."><span>Tags</span><i class="fa-solid fa-chevron-down"></i></button>
+                </div>
+              </div>
+
+              <div class="artifact-topline">
+                <div class="artifact-type-row">
+                  <button class="type-filter active" type="button" data-artifact-type="todos">Todos</button>
+                  <button class="type-filter" type="button" data-artifact-type="discursivas">Discursivas</button>
+                  <button class="type-filter" type="button" data-artifact-type="vf">V/F</button>
+                  <button class="type-filter" type="button" data-artifact-type="flashcards">Flashcards</button>
+                  <button class="type-filter" type="button" data-artifact-type="anotacoes">Anotacoes</button>
+                  <button class="type-filter" type="button" data-artifact-type="ebooks">E-books</button>
+                  <button class="type-filter" type="button" data-artifact-type="multimidia">Multimidia</button>
+                </div>
+                <button class="secondary-button" type="button" data-toast="Ordenacao aberta em modo visual."><i class="fa-solid fa-arrow-up-wide-short"></i><span>Ordenar por: Ultima Modificacao</span></button>
+              </div>
+
+              <div class="soft-card artifact-empty"><span class="material-icons-round">folder_open</span><p class="empty-text">Nenhum artefato encontrado</p></div>
+            </div>
+          </section>
+
+          <section class="screen" data-screen="biblioteca-artefatos">
+            <div class="screen-shell">
+              <div><h1 class="page-title">Biblioteca de Artefatos</h1><p class="page-subtitle">Explore artefatos compartilhados e recomendados para ampliar seus estudos.</p></div>
+              <div class="summary-grid">
+                <article class="mini-card"><div class="mini-body"><div class="mini-icon"><i class="fa-solid fa-book-open-reader"></i></div><h3>Biblioteca Publica</h3><p>Acesse e-books, resumos e flashcards publicados para toda a comunidade.</p><div class="mini-meta"><span class="tag">284 itens</span><span class="tag">Atualizado hoje</span></div></div></article>
+                <article class="mini-card"><div class="mini-body"><div class="mini-icon"><i class="fa-solid fa-star"></i></div><h3>Destaques da Semana</h3><p>Materiais recomendados com melhor taxa de engajamento e reutilizacao.</p><div class="mini-meta"><span class="tag">12 recomendados</span><span class="tag">Curadoria IA</span></div></div></article>
+                <article class="mini-card"><div class="mini-body"><div class="mini-icon"><i class="fa-solid fa-share-nodes"></i></div><h3>Compartilhados com voce</h3><p>Organize artefatos recebidos de grupos, tutores e colegas em um so lugar.</p><div class="mini-meta"><span class="tag">8 novos</span><span class="tag">Equipe Ubique</span></div></div></article>
+              </div>
+            </div>
+          </section>
+          <section class="screen" data-screen="estudo-tema">
+            <div class="screen-shell">
+              <div><h1 class="page-title">Estudo por Tema</h1><p class="page-subtitle">Escolha temas e subtemas para montar trilhas focadas no seu objetivo.</p></div>
+              <div class="summary-grid">
+                <article class="mini-card"><div class="mini-body"><div class="mini-icon"><i class="fa-solid fa-square-root-variable"></i></div><h3>Matematica Avancada</h3><p>Trilha com algebra, calculo, exercicios comentados e simulados adaptativos.</p><div class="mini-meta"><span class="tag">14 temas</span><span class="tag">Nivel alto</span></div></div></article>
+                <article class="mini-card"><div class="mini-body"><div class="mini-icon"><i class="fa-solid fa-atom"></i></div><h3>Fisica Quantica</h3><p>Conteudos guiados sobre mecanica quantica, particulas e experimentos historicos.</p><div class="mini-meta"><span class="tag">9 temas</span><span class="tag">Nivel medio</span></div></div></article>
+                <article class="mini-card"><div class="mini-body"><div class="mini-icon"><i class="fa-solid fa-landmark"></i></div><h3>Historia Constitucional</h3><p>Mapa tematico com marcos legais, contextos historicos e questoes comentadas.</p><div class="mini-meta"><span class="tag">11 temas</span><span class="tag">Vestibular</span></div></div></article>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen" data-screen="flashcards">
+            <div class="screen-shell">
+              <div class="page-header-row">
+                <div><h1 class="page-title">Flashcards</h1><p class="page-subtitle">Revise pontos importantes com repeticao espacada e treino rapido.</p></div>
+                <button class="action-button" type="button" data-toast="Criacao de flashcards habilitada em modo visual."><i class="fa-solid fa-layer-group"></i><span>Novo Deck</span></button>
+              </div>
+              <div class="flashcard-grid">
+                <article class="flashcard-card"><div class="flashcard-body"><div class="flashcard-number">01</div><h3>Biologia Celular</h3><p>Deck com 48 cards sobre organelas, transporte e divisao celular.</p><div class="mini-meta"><span class="tag">48 cards</span><span class="tag">Hoje: 12</span></div></div></article>
+                <article class="flashcard-card"><div class="flashcard-body"><div class="flashcard-number">02</div><h3>Direito Penal</h3><p>Revisao objetiva para concursos com foco em principios e tipificacao.</p><div class="mini-meta"><span class="tag">76 cards</span><span class="tag">Hoje: 20</span></div></div></article>
+                <article class="flashcard-card"><div class="flashcard-body"><div class="flashcard-number">03</div><h3>Literatura Brasileira</h3><p>Autores, escolas literarias, obras e resumos para leitura ativa.</p><div class="mini-meta"><span class="tag">31 cards</span><span class="tag">Hoje: 8</span></div></div></article>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen" data-screen="perfil">
+            <div class="screen-shell">
+              <div><h1 class="page-title">Perfil</h1><p class="page-subtitle">Visualize suas informacoes, preferencias de estudo e progresso geral.</p></div>
+              <div class="profile-grid">
+                <article class="profile-card"><div class="profile-avatar">V</div><div><h3 style="margin: 0 0 4px; font-size: 22px;">Vinicius de Almeida Castro Sebastiao</h3><p class="page-subtitle" style="margin: 0;">Plano estudantil premium � 100 Ubicoins</p></div><div class="chip-row"><div class="chip accent">2 cursos ativos</div><div class="chip gray">18 artefatos</div></div></article>
+                <article class="profile-card">
+                  <div class="profile-line"><div><small>Email</small><strong>vinicius@grupo-ubique.com</strong></div><i class="fa-solid fa-pen"></i></div>
+                  <div class="profile-line"><div><small>Objetivo principal</small><strong>Aprovar em provas e concursos</strong></div><i class="fa-solid fa-pen"></i></div>
+                  <div class="profile-line"><div><small>Rotina semanal</small><strong>5 dias por semana � 2h por sessao</strong></div><i class="fa-solid fa-pen"></i></div>
+                  <div class="profile-line"><div><small>Tutor preferido</small><strong>Tutor de Estudos com foco em revisao</strong></div><i class="fa-solid fa-pen"></i></div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen" data-screen="questoes">
+            <div class="screen-shell">
+              <div class="page-header-row">
+                <div><h1 class="page-title">Questoes</h1><p class="page-subtitle">Treine com bancos personalizados, listas geradas por IA e historico de respostas.</p></div>
+                <button class="action-button" type="button" data-toast="Nova lista de questoes criada em modo visual."><i class="fa-solid fa-plus"></i><span>Nova Lista</span></button>
+              </div>
+              <div class="question-grid">
+                <article class="question-card"><div class="question-body"><span class="question-status">Objetivas</span><h3>Lista de Nivelamento</h3><p>20 questoes para medir seu nivel atual e recomendar proximos estudos.</p><div class="mini-meta"><span class="tag">20 itens</span><span class="tag">35 min</span></div></div></article>
+                <article class="question-card"><div class="question-body"><span class="question-status">Discursivas</span><h3>Treino de Redacao</h3><p>Sequencia com propostas guiadas, repertorio e avaliacao por criterios.</p><div class="mini-meta"><span class="tag">6 temas</span><span class="tag">Correcao assistida</span></div></div></article>
+                <article class="question-card"><div class="question-body"><span class="question-status">Simulados</span><h3>Simulado Rapido</h3><p>Monte um simulado por materia, tema ou nivel de dificuldade em segundos.</p><div class="mini-meta"><span class="tag">Personalizavel</span><span class="tag">IA</span></div></div></article>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen" data-screen="acessibilidade">
+            <div class="screen-shell">
+              <div><h1 class="page-title">Acessibilidade</h1><p class="page-subtitle">Ajuste a experiencia de leitura, contraste e navegacao para estudar com conforto.</p></div>
+              <div class="access-grid">
+                <article class="access-card">
+                  <div><h3 style="margin: 0 0 6px;">Leitura Assistida</h3><p class="page-subtitle" style="margin: 0;">Ative recursos que facilitam leitura prolongada e foco visual.</p></div>
+                  <div class="switch-row"><span>Alto contraste</span><button class="switch on" type="button" data-toggle-switch></button></div>
+                  <div class="switch-row"><span>Fonte ampliada</span><button class="switch" type="button" data-toggle-switch></button></div>
+                  <div class="switch-row"><span>Espacamento de linhas</span><button class="switch on" type="button" data-toggle-switch></button></div>
+                </article>
+                <article class="access-card">
+                  <div><h3 style="margin: 0 0 6px;">Navegacao</h3><p class="page-subtitle" style="margin: 0;">Controle animacoes, feedback visual e suporte para teclado.</p></div>
+                  <div class="switch-row"><span>Reduzir movimento</span><button class="switch" type="button" data-toggle-switch></button></div>
+                  <div class="switch-row"><span>Foco reforcado</span><button class="switch on" type="button" data-toggle-switch></button></div>
+                  <div class="switch-row"><span>Leitor de tela</span><button class="switch" type="button" data-toggle-switch></button></div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      (() => {
+        const toast = document.getElementById("toast");
+        const screenStack = document.querySelector(".screen-stack");
+        const screens = Array.from(document.querySelectorAll(".screen[data-screen]"));
+        const navLinks = Array.from(document.querySelectorAll("[data-screen-link]"));
+        const quickOpen = Array.from(document.querySelectorAll("[data-open-screen]"));
+        const toastButtons = Array.from(document.querySelectorAll("[data-toast]"));
+        const courseFilterButtons = Array.from(document.querySelectorAll("[data-course-filter]"));
+        const courseCards = Array.from(document.querySelectorAll(".learning-card"));
+        const courseSearch = document.getElementById("course-search");
+        const artifactTypeButtons = Array.from(document.querySelectorAll("[data-artifact-type]"));
+        const artifactSearch = document.getElementById("artifact-search");
+        let toastTimer = null;
+
+        function showToast(message) {
+          if (!toast) return;
+          toast.textContent = message;
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2200);
+        }
+
+        function openScreen(target) {
+          screens.forEach((screen) => screen.classList.toggle("active", screen.dataset.screen === target));
+          navLinks.forEach((link) => link.classList.toggle("active", link.dataset.screenLink === target));
+          if (screenStack) screenStack.scrollTop = 0;
+        }
+
+        navLinks.forEach((link) => {
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            openScreen(link.dataset.screenLink);
+          });
+        });
+
+        quickOpen.forEach((button) => {
+          button.addEventListener("click", (event) => {
+            event.preventDefault();
+            openScreen(button.dataset.openScreen);
+          });
+        });
+
+        toastButtons.forEach((button) => {
+          button.addEventListener("click", (event) => {
+            if (button.dataset.screenLink || button.dataset.openScreen) return;
+            event.preventDefault();
+            showToast(button.dataset.toast || "Acao executada.");
+          });
+        });
+
+        document.querySelectorAll("[data-toggle-switch]").forEach((button) => {
+          button.addEventListener("click", () => button.classList.toggle("on"));
+        });
+
+        function updateCourseCounters() {
+          const inProgress = courseCards.filter((card) => card.dataset.courseStatus === "em-andamento").length;
+          const pending = courseCards.filter((card) => card.dataset.courseStatus === "nao-iniciado").length;
+          document.getElementById("course-chip-progress").textContent = `${inProgress} em andamento`;
+          document.getElementById("course-chip-pending").textContent = `${pending} nao iniciados`;
+        }
+
+        function applyCourseFilters() {
+          const activeFilter = document.querySelector("[data-course-filter].active")?.dataset.courseFilter || "todos";
+          const query = (courseSearch?.value || "").trim().toLowerCase();
+          courseCards.forEach((card) => {
+            const status = card.dataset.courseStatus || "";
+            const name = (card.dataset.courseName || "").toLowerCase();
+            const description = (card.dataset.courseDescription || "").toLowerCase();
+            const matchesFilter = activeFilter === "todos" || (activeFilter === "em-andamento" && status === "em-andamento") || (activeFilter === "concluidos" && status === "concluido");
+            const matchesQuery = !query || name.includes(query) || description.includes(query);
+            card.classList.toggle("is-hidden", !(matchesFilter && matchesQuery));
+          });
+        }
+
+        courseFilterButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            courseFilterButtons.forEach((item) => item.classList.remove("active"));
+            button.classList.add("active");
+            applyCourseFilters();
+          });
+        });
+
+        if (courseSearch) courseSearch.addEventListener("input", applyCourseFilters);
+
+        courseCards.forEach((card) => {
+          card.addEventListener("click", (event) => {
+            if (event.target.closest("[data-course-action='start']")) return;
+            showToast(`${card.dataset.courseName || "Curso"} selecionado.`);
+          });
+        });
+
+        document.querySelectorAll("[data-course-action='start']").forEach((button) => {
+          button.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            const card = button.closest(".learning-card");
+            if (!card) return;
+            card.dataset.courseStatus = "em-andamento";
+            card.querySelector(".learning-badge.status").textContent = "Em andamento";
+            card.querySelector(".learning-badge.status").style.background = "rgba(195, 147, 103, 0.92)";
+            card.querySelector(".learning-progress-head span").textContent = "12%";
+            card.querySelector(".learning-progress-bar div").style.width = "12%";
+            button.querySelector("span:last-child").textContent = "Continuar curso";
+            updateCourseCounters();
+            applyCourseFilters();
+            showToast(`${card.dataset.courseName || "Curso"} iniciado com sucesso.`);
+          });
+        });
+
+        artifactTypeButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            artifactTypeButtons.forEach((item) => item.classList.remove("active"));
+            button.classList.add("active");
+            const results = document.getElementById("artifact-results");
+            results.textContent = button.textContent.trim() === "Todos" ? "0 resultados" : `0 resultados em ${button.textContent.trim()}`;
+          });
+        });
+
+        if (artifactSearch) {
+          artifactSearch.addEventListener("input", () => {
+            const results = document.getElementById("artifact-results");
+            results.textContent = artifactSearch.value.trim() ? "0 resultados para a busca" : "0 resultados";
+          });
+        }
+
+        updateCourseCounters();
+        applyCourseFilters();
+      })();
+    </script>
+  </body>
+</html>
